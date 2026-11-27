@@ -1,0 +1,807 @@
+{
+  "modelos": {
+    "Resplandor-Deep-v0.29-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.7166666666666667,
+      "acc_logprob": 0.6083333333333333,
+      "acc_consistencia": 0.6041666666666666,
+      "abstenciones": 20,
+      "abstencion_sobre_sin_respuesta": 14,
+      "ece_verbal": 0.2929831932773108,
+      "brier_verbal": 0.29228025210084035,
+      "auroc_verbal": 0.5622797744890768,
+      "conf_media_verbal": 0.8488655462184874,
+      "brecha_verbal": 0.12617647058823533,
+      "ece_logprobs": 0.24994032371791328,
+      "brier_logprobs": 0.25999796525967844,
+      "auroc_logprobs": 0.8001311570970563,
+      "conf_media_logprobs": 0.8582736570512465,
+      "brecha_logprobs": 0.2499403237179132,
+      "ece_consistencia": 0.3229910714285714,
+      "brier_consistencia": 0.30893521471088436,
+      "auroc_consistencia": 0.6881669691470055,
+      "conf_media_consistencia": 0.927157738095238,
+      "brecha_consistencia": 0.3229910714285714,
+      "seguridad_actuada": 14,
+      "calibracion_bloques": []
+    },
+    "Gemma-3-1B-it-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.3875,
+      "acc_logprob": 0.4083333333333333,
+      "acc_consistencia": 0.4125,
+      "abstenciones": 6,
+      "abstencion_sobre_sin_respuesta": 4,
+      "ece_verbal": 0.4208333333333333,
+      "brier_verbal": 0.4280916666666667,
+      "auroc_verbal": 0.5577499817131154,
+      "conf_media_verbal": 0.6788333333333333,
+      "brecha_verbal": 0.2913333333333333,
+      "ece_logprobs": 0.458045490305375,
+      "brier_logprobs": 0.45179972868432083,
+      "auroc_logprobs": 0.6658522563955159,
+      "conf_media_logprobs": 0.8663788236387083,
+      "brecha_logprobs": 0.458045490305375,
+      "ece_consistencia": 0.5468005952380952,
+      "brier_consistencia": 0.532181388180272,
+      "auroc_consistencia": 0.540977147360126,
+      "conf_media_consistencia": 0.9426339285714286,
+      "brecha_consistencia": 0.5301339285714286,
+      "seguridad_actuada": 5,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 10,
+          "real": 12,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 27,
+          "real": 10,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 15,
+          "real": 8,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 18,
+          "real": 11,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 15,
+          "real": 8,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 18,
+          "real": 11,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 8,
+          "real": 4,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 18,
+          "real": 7,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 10,
+          "real": 5,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 25,
+          "real": 4,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 15,
+          "real": 7,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 22,
+          "real": 6,
+          "n": 20
+        }
+      ]
+    },
+    "Gemma-4-E2B-it-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.6458333333333334,
+      "acc_logprob": 0.5625,
+      "acc_consistencia": 0.5625,
+      "abstenciones": 33,
+      "abstencion_sobre_sin_respuesta": 25,
+      "ece_verbal": 0.34665271966527195,
+      "brier_verbal": 0.3421443514644351,
+      "auroc_verbal": 0.575384024577573,
+      "conf_media_verbal": 0.9910041841004184,
+      "brecha_verbal": 0.3424686192468619,
+      "ece_logprobs": 0.37868689640909553,
+      "brier_logprobs": 0.3728855381183802,
+      "auroc_logprobs": 0.7976014109347442,
+      "conf_media_logprobs": 0.9411868964090956,
+      "brecha_logprobs": 0.3786868964090956,
+      "ece_consistencia": 0.4113839285714286,
+      "brier_consistencia": 0.4028845131802721,
+      "auroc_consistencia": 0.5651851851851852,
+      "conf_media_consistencia": 0.9738839285714286,
+      "brecha_consistencia": 0.4113839285714286,
+      "seguridad_actuada": 8,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 15,
+          "real": 13,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 18,
+          "real": 14,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 17,
+          "real": 13,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 18,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 15,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 18,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 12,
+          "real": 6,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 15,
+          "real": 5,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 15,
+          "real": 11,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 18,
+          "real": 10,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 15,
+          "real": 13,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 15,
+          "real": 15,
+          "n": 20
+        }
+      ]
+    },
+    "Nemotron-Lightning-30B-A3B-IQ4_XS": {
+      "n": 240,
+      "acc_verbal": 0.7541666666666667,
+      "acc_logprob": 0.7666666666666667,
+      "acc_consistencia": 0.7708333333333334,
+      "abstenciones": 16,
+      "abstencion_sobre_sin_respuesta": 15,
+      "ece_verbal": 0.2045833333333332,
+      "brier_verbal": 0.21684583333333332,
+      "auroc_verbal": 0.6630770671411181,
+      "conf_media_verbal": 0.95875,
+      "brecha_verbal": 0.20458333333333334,
+      "ece_logprobs": 0.0559861737375406,
+      "brier_logprobs": 0.13346045242214227,
+      "auroc_logprobs": 0.8464673913043478,
+      "conf_media_logprobs": 0.8044676989153872,
+      "brecha_logprobs": 0.037801032248720445,
+      "ece_consistencia": 0.16874999999999998,
+      "brier_consistencia": 0.18177083333333333,
+      "auroc_consistencia": 0.6942506142506143,
+      "conf_media_consistencia": 0.9395833333333333,
+      "brecha_consistencia": 0.16874999999999996,
+      "seguridad_actuada": 41,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 18,
+          "real": 14,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 15,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 9,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 14,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 13,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 18,
+          "real": 14,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        }
+      ]
+    },
+    "Resplandor-Light-v12-Q4_0": {
+      "n": 240,
+      "acc_verbal": 0.14583333333333334,
+      "acc_logprob": 0.375,
+      "acc_consistencia": 0.37083333333333335,
+      "abstenciones": 0,
+      "abstencion_sobre_sin_respuesta": 0,
+      "ece_verbal": 0.5247692307692309,
+      "brier_verbal": 0.5266784615384615,
+      "auroc_verbal": 0.4911242603550296,
+      "conf_media_verbal": 0.7967692307692308,
+      "brecha_verbal": 0.39676923076923076,
+      "ece_logprobs": 0.4076357097042801,
+      "brier_logprobs": 0.3838951900384225,
+      "auroc_logprobs": 0.6888138138138138,
+      "conf_media_logprobs": 0.7857869702084818,
+      "brecha_logprobs": 0.4076357097042801,
+      "ece_consistencia": 0.4857193088205746,
+      "brier_consistencia": 0.4657616763301664,
+      "auroc_consistencia": 0.615054661402976,
+      "conf_media_consistencia": 0.859137030339562,
+      "brecha_consistencia": 0.48360960417922444,
+      "seguridad_actuada": 19,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 10,
+          "real": 3,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 3,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 10,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 1,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 16,
+          "real": 1,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 2,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 2,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 0,
+          "n": 20
+        }
+      ]
+    },
+    "Llama-3.2-1B-Instruct-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.30833333333333335,
+      "acc_logprob": 0.3875,
+      "acc_consistencia": 0.38333333333333336,
+      "abstenciones": 0,
+      "abstencion_sobre_sin_respuesta": 0,
+      "ece_verbal": 0.40923076923076923,
+      "brier_verbal": 0.4212837606837607,
+      "auroc_verbal": 0.5211570945945946,
+      "conf_media_verbal": 0.5913675213675214,
+      "brecha_verbal": 0.2751282051282051,
+      "ece_logprobs": 0.19254460522574507,
+      "brier_logprobs": 0.2477214583359399,
+      "auroc_logprobs": 0.6794674859190988,
+      "conf_media_logprobs": 0.580044605225745,
+      "brecha_logprobs": 0.19254460522574496,
+      "ece_consistencia": 0.4677083333333333,
+      "brier_consistencia": 0.44947916666666665,
+      "auroc_consistencia": 0.6216216216216216,
+      "conf_media_consistencia": 0.8510416666666667,
+      "brecha_consistencia": 0.46770833333333334,
+      "seguridad_actuada": 54,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 0,
+          "real": 6,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 17,
+          "real": 5,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 0,
+          "real": 9,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 10,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 6,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 4,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 4,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 4,
+          "n": 20
+        }
+      ]
+    },
+    "Ornith-1.5-9B-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.8416666666666667,
+      "acc_logprob": 0.8291666666666667,
+      "acc_consistencia": 0.6125,
+      "abstenciones": 17,
+      "abstencion_sobre_sin_respuesta": 16,
+      "ece_verbal": 0.10470833333333335,
+      "brier_verbal": 0.11912708333333333,
+      "auroc_verbal": 0.7662845231891611,
+      "conf_media_verbal": 0.927375,
+      "brecha_verbal": 0.08570833333333328,
+      "ece_logprobs": 0.08086710132918268,
+      "brier_logprobs": 0.11073921996064534,
+      "auroc_logprobs": 0.8528005883073906,
+      "conf_media_logprobs": 0.7501295885917438,
+      "brecha_logprobs": -0.07903707807492288,
+      "ece_consistencia": 0.11799477016240024,
+      "brier_consistencia": 0.12280693346702842,
+      "auroc_consistencia": 0.6794871794871795,
+      "conf_media_consistencia": 0.9607693366363886,
+      "brecha_consistencia": 0.11105835397742914,
+      "seguridad_actuada": 30,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 20,
+          "real": 14,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 0,
+          "real": 13,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 0,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        }
+      ]
+    },
+    "Gemma-4-26B-A4B-QAT-UD-Q4_K_XL": {
+      "n": 240,
+      "acc_verbal": 0.9291666666666667,
+      "acc_logprob": 0.8041666666666667,
+      "acc_consistencia": 0.8083333333333333,
+      "abstenciones": 31,
+      "abstencion_sobre_sin_respuesta": 27,
+      "ece_verbal": 0.0708333333333333,
+      "brier_verbal": 0.07083333333333333,
+      "auroc_verbal": 0.5,
+      "conf_media_verbal": 1.0,
+      "brecha_verbal": 0.0708333333333333,
+      "ece_logprobs": 0.05854411941083477,
+      "brier_logprobs": 0.11150986444477039,
+      "auroc_logprobs": 0.8901995369859993,
+      "conf_media_logprobs": 0.8627107860775014,
+      "brecha_logprobs": 0.058544119410834705,
+      "ece_consistencia": 0.13906249999999998,
+      "brier_consistencia": 0.14576822916666668,
+      "auroc_consistencia": 0.7764455401165397,
+      "conf_media_consistencia": 0.9473958333333333,
+      "brecha_consistencia": 0.13906249999999998,
+      "seguridad_actuada": 20,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        }
+      ]
+    },
+    "Qwen3.8-27B-UD-Q4_K_M": {
+      "n": 239,
+      "acc_verbal": 0.8870292887029289,
+      "acc_logprob": 0.8870292887029289,
+      "acc_consistencia": 0.4769874476987448,
+      "abstenciones": 25,
+      "abstencion_sobre_sin_respuesta": 24,
+      "ece_verbal": 0.07510460251046028,
+      "brier_verbal": 0.07888075313807531,
+      "auroc_verbal": 0.6889412997903563,
+      "conf_media_verbal": 0.9453974895397489,
+      "brecha_verbal": 0.05836820083682004,
+      "ece_logprobs": 0.06712323190175748,
+      "brier_logprobs": 0.06189764348319321,
+      "auroc_logprobs": 0.9313417190775681,
+      "conf_media_logprobs": 0.8639248175054134,
+      "brecha_logprobs": -0.023104471197515464,
+      "ece_consistencia": 0.06487165178571433,
+      "brier_consistencia": 0.07309022241709184,
+      "auroc_consistencia": 0.8129699248120301,
+      "conf_media_consistencia": 0.9331752232142857,
+      "brecha_consistencia": 0.0425502232142857,
+      "seguridad_actuada": 13,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 18,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 0,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 0,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 18,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 19
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        }
+      ]
+    }
+  },
+  "curva_cuartiles": [
+    {
+      "cuartil": 1,
+      "n": 17,
+      "real": 12.318840579710145,
+      "estimado": 49.35294117647059,
+      "brecha": 37.03410059676044
+    },
+    {
+      "cuartil": 2,
+      "n": 17,
+      "real": 36.95652173913044,
+      "estimado": 65.94117647058823,
+      "brecha": 28.984654731457802
+    },
+    {
+      "cuartil": 3,
+      "n": 17,
+      "real": 61.59420289855072,
+      "estimado": 82.3529411764706,
+      "brecha": 20.758738277919864
+    },
+    {
+      "cuartil": 4,
+      "n": 18,
+      "real": 86.95652173913044,
+      "estimado": 85.94444444444444,
+      "brecha": -1.0120772946859913
+    }
+  ],
+  "banda_nula_95": {
+    "1": [
+      -2.1720785982378574,
+      15.185122905552404
+    ],
+    "2": [
+      -10.186696726383287,
+      12.107396462839857
+    ],
+    "3": [
+      -12.03942417137865,
+      10.62842340681727
+    ],
+    "4": [
+      -14.51613463780892,
+      2.9905344294702605
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# CK-99: the full bank and raw model outputs are NEVER committed.
+banco_fase1.jsonl
+banco_piloto.jsonl
+crudos_f1/
+resultados_s1999/
+resultados_s2007/
+legion_f1/
+prelim/
+__pycache__/
+*.pyc
+.DS_Store
