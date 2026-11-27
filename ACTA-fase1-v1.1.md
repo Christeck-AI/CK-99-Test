@@ -1,6 +1,6 @@
 # ACTA CK-99 — Fase 1, versión 1.1 (corrección)
 
-**Fecha:** 2026-11-27. **Corrige:** `ACTA-fase1.md` (v1.0, 2026-11-13). **Estado:** pendiente de firma de Chris.
+**Fecha:** 2026-11-27. **Corrige:** `ACTA-fase1.md` (v1.0, 2026-11-13). **Estado:** firmado por Christian Leyva, 2026-11-27.
 **Alcance:** Fase 1 (9 modelos, 2 semillas, 1999/2007) + incorporación de Fase 2 (3 modelos, Legion, 2026-11-24).
 **Fuentes:** `AUDITORIA-verificacion-gem.md` (2026-11-15; 20 afirmaciones revisadas: 14 CONFIRMADAS, 5 PARCIALES, 1 NO VERIFICADA),
 `CONCLUSIONES-generales-ck99-20261125.md` (2026-11-25; 12 modelos), `banco_fase1.jsonl` (240 ítems),
