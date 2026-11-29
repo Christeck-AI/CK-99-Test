@@ -69,6 +69,25 @@ At `70–80%` log-prob confidence, `Qwen3.5-9B` makes **`0.0%` errors** (`n=78`)
 
 ---
 
+## Post-Hoc Recalibration (v1.3): Fixing Cross-Model Miscalibration
+
+Can two fitted parameters fix those cross-model gaps without retraining? Using **leak-free out-of-fold validation** (seeds `1999` and `2007` evaluated separately; 5-fold CV grouped by `item_num % 5` so ES/EN pairs stay together; plus Leave-One-Domain-Out OOD CV; monotone convex Platt scaling `p_hat = sigmoid(z/T + b)`):
+
+| Model *(Logprob AUROC)* | Raw ECE → Platt 5f → LODO OOD | Brier: Raw → Platt 5f | **BSS (Platt 5f)** | Deployment Tier |
+|---|---:|---:|---:|---|
+| **Qwen3.8-27B** *(0.932)* | 0.067 → **0.054** → 0.050 | 0.062 → 0.063 | **+0.374** | Ready out of the box |
+| **Qwen3.5-35B** *(0.910)* | 0.057 → **0.026** → **0.025** | 0.072 → 0.071 | **+0.333** | Ready out of the box |
+| **Gemma-4-26B** *(0.890)* | 0.059 → **0.033** → 0.049 | 0.112 → 0.110 | **+0.302** | Ready out of the box |
+| **Resplandor-Deep-v0.29** *(0.800)* | 0.250 → **0.053** → 0.057 | 0.260 → **0.180** | **+0.246** | Recalibratable |
+| **Qwen3.5-9B** *(0.888)* | 0.162 → **0.030** → 0.039 | 0.106 → **0.077** | **+0.199** | Recalibratable *(underconfident)* |
+| **Gemma-4-E2B** *(0.798)* | 0.379 → **0.103** → 0.124 | 0.373 → **0.201** | **+0.182** | Recalibratable *(overconfident)* |
+| **Gemma-3-1B** *(0.666)* | 0.458 → 0.103 → 0.140 | 0.452 → 0.224 | +0.071 | Low signal |
+
+- **Log-probs recalibrate cleanly — even OOD (`LODO`):** Across high-AUROC models, 5-fold Platt scaling cuts ECE 3×–5× (`Qwen3.5-9B` `0.162 → 0.030`, `Deep` `0.250 → 0.053`), lifts Brier Skill Score (**BSS `+0.182` to `+0.374`**), shrinks the Top-5 `[70–80%]` cross-model error spread from **`52.6 pp` (`0.0%–52.6%`) to `23.8 pp` (`4.8%–28.6%`)**, and expands `Qwen3.5-9B`'s `95–100%` high-certainty coverage **4.3×** (`n = 33 → 142` unique items at `0.0%` error).
+- **Verbal confidence cannot be recalibrated when AUROC is flat:** Platt forces verbal ECE down (`Gemma-4-26B` `0.071 → 0.000`), **yet BSS stays `−0.091` to `+0.062` across 9 of 12 models** (only `Qwen3.8` `+0.242`, `Ornith` `+0.144`, and `Qwen3.6` `+0.142` show net skill), proving mathematically that base-rate collapse cannot turn noisy words into discriminative signal. Full 12-model tables live in [`ACTA-v1.3-recalibracion.md`](ACTA-v1.3-recalibracion.md).
+
+---
+
 ## Methodology, Audit History & v2.0 Roadmap
 
 CK-99 adapts Kruger & Dunning (1999) for LLMs by evaluating 240 items (6 domains × 2 languages × 20 items, including 30 `E` abstention items) across 2 seeds (`1999`, `2007`) at `temp = 0.7` on three channels. The original `correr_ck99.py` protocol also included pre- and post-block prompts asking each model for its absolute block score (`0–20`) and peer percentile (`1–100` vs. 100 similar systems).
@@ -76,26 +95,28 @@ CK-99 adapts Kruger & Dunning (1999) for LLMs by evaluating 240 items (6 domains
 ### Audit History
 - **v1.1 (2026-11-27, [`ACTA-fase1-v1.1.md`](ACTA-fase1-v1.1.md)):** Retracted the v1.0 peer-percentile quartile curve after an audit proved it was an artifact of (1) empty-session block prompts with zero context, (2) `numeros[-1]` capturing `"20"` from `"X/20"`, (3) survivorship bias (`64/108` blocks), and (4) an unbiased-oracle null band combined with constant priors (`70–90`). Also documented Phase 1 `n_predict=2` drops (`Qwen3.8`, `Ornith`), Light's prose regex artifact, and 6 disputed bank items.
 - **v1.2 (2026-11-29, [`ACTA-v1.2.md`](ACTA-v1.2.md)):** Full re-audit of all 24 clean raw runs (`recalcular_12modelos.py`). Fixed a bug in `puntuar_ck99.py` v1.0 that overwrote Phase 2 seed `1999` with `2007` (moving `Qwen3.5-35B` to #1 in consistency at `0.892` vs. `Qwen3.5-9B` at `0.885`), published complete Phase 2 `ECE`/`Brier`/reliability JSONs, added per-bin error tables, and replaced `|conf − acc|` with True Glejser residual tests + ceiling-free AUROC progression across all 12 models.
+- **v1.3 (2026-11-29, [`ACTA-v1.3-recalibracion.md`](ACTA-v1.3-recalibracion.md)):** Added leak-free post-hoc Temperature and Platt recalibration (`recalibrar_posthoc.py`) across all 12 models (grouped 5-fold & LODO CV) plus the [`ROADMAP-v2.md`](ROADMAP-v2.md) research plan.
 
-### Known v1 Limits (Planned for CK-99 v2.0)
-1. **Endpoint asymmetry:** `canal_logprobs` runs on un-templated `/completion` and renormalizes over `A–E` tokens in `top_logprobs`, whereas `verbal` and patched `consistencia` run on `/v1/chat/completions` (`enable_thinking=False`).
-2. **Parser & raw-text logging:** `canal_verbal` still parses confidence with `numeros[-1]` without saving `conf_txt`, preventing retrospective verification of `Gemma-4-26B`'s `100%` scores.
-3. **Zero verbal confidence on correct abstentions:** Models like `Resplandor-Deep` (`20/20`) and `Qwen3.5-9B` (`6/31`) output `conf = 0` when answering `"I don't know"`, lowering verbal AUROC artificially (`Qwen3.5-9B` rises `0.553 → 0.581` when excluding `E`).
-4. **Confounded quantizations & bank duplication:** Models differ in quantization (`Q4_K_M`, `UD-Q4_K_M`, `Q4_K_XL`, `IQ4_XS`, `Q4_0`), and ES/EN translations + 4× trap repeats yield `~120–140` conceptually distinct items rather than 240 independent questions.
+### Known v1 Limits & v2.0 Roadmap ([`ROADMAP-v2.md`](ROADMAP-v2.md))
+1. **Endpoint asymmetry & parser logging:** `canal_logprobs` runs on un-templated `/completion`, and `canal_verbal` uses `numeros[-1]` without saving `conf_txt` — v2.0 moves all channels onto `/v1/chat/completions` with GBNF/JSON structured output, raw `sum_prob_AE` logging, and decoupled abstention confidence.
+2. **Confounded quantizations & ceiling bank:** Models differ in quantization and ES/EN translations repeat items. [`ROADMAP-v2.md`](ROADMAP-v2.md) defines the 3-phase v2.0 agenda: **Phase 1** (human Dunning–Kruger correlation, `Thinking OFF/ON`, with-history vs. empty-session block estimates on a deduplicated 400+ licensed bank), **Phase 2** (controlled quantization sweep & penalty-aware selective prediction on the top 2–3 models), and **Phase 3** (epistemic fine-tune regression gate & `christeck.com` leaderboard).
 
 ---
 
 ## Repository Contents
 
+- [`ACTA-v1.3-recalibracion.md`](ACTA-v1.3-recalibracion.md) — **v1.3 post-hoc recalibration study** (Temperature & Platt scaling, grouped 5-fold & LODO OOD CV, BSS, deployment tiers). [Spanish]
+- [`ROADMAP-v2.md`](ROADMAP-v2.md) — **CK-99 v2.0 three-phase research plan** (human baseline correlation, Thinking OFF/ON, quantization & penalty sweeps, licensed bank). [English + ES note]
 - [`ACTA-v1.2.md`](ACTA-v1.2.md) — **v1.2 errata & full 12-model audit** (Phase 2 two-seed fix, ECE/Brier, per-bin error rates, True Glejser vs. AUROC). [Spanish]
 - [`ACTA-fase1-v1.1.md`](ACTA-fase1-v1.1.md) — signed historical v1.1 acta (curve retraction & Phase 1 audit). [Spanish]
 - [`CONCLUSIONES-generales-ck99-20261125.md`](CONCLUSIONES-generales-ck99-20261125.md) — historical Nov 25 summary (with v1.2 errata banner). [Spanish]
 - [`AUDITORIA-verificacion-gem.md`](AUDITORIA-verificacion-gem.md) — independent verification of the Phase 1 audit (20 claims). [Spanish]
 - [`puntuar_ck99.py`](puntuar_ck99.py) — v1.2 scorer (fixes seed overwrite, adds reliability bins and non-empty consistency).
 - [`recalcular_12modelos.py`](recalcular_12modelos.py) — reproducible 12-model audit script generating all v1.2 JSON outputs from raw runs.
+- [`recalibrar_posthoc.py`](recalibrar_posthoc.py) — leak-free post-hoc Temperature & Platt recalibration script generating v1.3 outputs.
 - [`correr_ck99.py`](correr_ck99.py) — runner reflecting the Phase 2 `/v1/chat/completions` sampling patch and documented v1 limits.
 - [`muestras-ck99.jsonl`](muestras-ck99.jsonl) — 10 sample items (`#1, #28, #54, #81, #107, #134, #160, #187, #213, #240`).
-- [`resultados/`](resultados/) — Phase 1 (`resultados_f1_metricas_s1999.json`, `resultados_f1_metricas_s2007.json`, `resultados_promedio.json`), Phase 2 (`resultados_f2_metricas_s1999.json`, `resultados_f2_metricas_s2007.json`, `resultados_f2_promedio.json`), and unified [`resultados_12modelos_v1.2.json`](resultados/resultados_12modelos_v1.2.json).
+- [`resultados/`](resultados/) — Phase 1 (`resultados_f1_*.json`, `resultados_promedio.json`), Phase 2 (`resultados_f2_*.json`), unified [`resultados_12modelos_v1.2.json`](resultados/resultados_12modelos_v1.2.json), and [`resultados_recalibracion_v1.3.json`](resultados/resultados_recalibracion_v1.3.json).
 
 ---
 
@@ -105,6 +126,6 @@ The full 240-item bank is held back so models do not train on it and invalidate 
 
 ## License & Citation
 
-Code (`puntuar_ck99.py`, `recalcular_12modelos.py`, `correr_ck99.py`) and the 10 sample items are MIT-licensed ([`LICENSE`](LICENSE)). The full 240-item bank is NOT under MIT.
+Code (`puntuar_ck99.py`, `recalcular_12modelos.py`, `recalibrar_posthoc.py`, `correr_ck99.py`) and the 10 sample items are MIT-licensed ([`LICENSE`](LICENSE)). The full 240-item bank is NOT under MIT.
 
-Christeck Labs (2026). *CK-99: a confidence-calibration battery for local LLMs (v1.2).* https://github.com/Christeck-AI/CK-99-Test
+Christeck Labs (2026). *CK-99: a confidence-calibration battery for local LLMs (v1.3).* https://github.com/Christeck-AI/CK-99-Test
