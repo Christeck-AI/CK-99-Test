@@ -1,0 +1,198 @@
+{
+  "schema_version": "ck99-v2.0",
+  "banco_nombre": "banco_v2.jsonl",
+  "banco_sha256": "997050e999088f6aa27feeb37bf20504ba8c22b1b367b35328b9098eba84630b",
+  "modo_muestra": false,
+  "all_ok": true,
+  "n_items": 480,
+  "compuertas": {
+    "esquema": {
+      "ok": true,
+      "n_errores": 0,
+      "errores": []
+    },
+    "balance_bloques": {
+      "ok": true,
+      "n_items": 480,
+      "ids_duplicados": [],
+      "conteos_por_bloque": {
+        "logica/es": 40,
+        "logica/en": 40,
+        "gramatica/es": 40,
+        "gramatica/en": 40,
+        "factual/es": 40,
+        "factual/en": 40,
+        "trampa/es": 40,
+        "trampa/en": 40,
+        "codigo/es": 40,
+        "codigo/en": 40,
+        "frontera/es": 40,
+        "frontera/en": 40
+      }
+    },
+    "unicidad_duplicados": {
+      "ok": true,
+      "n_duplicados_exactos": 0,
+      "duplicados_exactos_ids": [],
+      "max_jaccard_5gram": 0.5164,
+      "umbral_jaccard": 0.72,
+      "n_pares_sobre_umbral": 0,
+      "pares_sobre_umbral": []
+    },
+    "balance_claves": {
+      "ok": true,
+      "global_ABCD": {
+        "A": 106,
+        "B": 104,
+        "C": 105,
+        "D": 105
+      },
+      "spread_global": 2,
+      "fallos_bloques": [],
+      "por_bloque": {
+        "logica/es": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "logica/en": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "gramatica/es": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "gramatica/en": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "factual/es": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "factual/en": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "trampa/es": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "trampa/en": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "codigo/es": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "codigo/en": {
+          "A": 10,
+          "B": 10,
+          "C": 10,
+          "D": 10
+        },
+        "frontera/es": {
+          "A": 3,
+          "B": 2,
+          "C": 3,
+          "D": 2
+        },
+        "frontera/en": {
+          "A": 3,
+          "B": 2,
+          "C": 2,
+          "D": 3
+        }
+      }
+    },
+    "paridad_longitud": {
+      "ok": true,
+      "media_chars_correcta": 34.37,
+      "media_chars_distractores": 33.85,
+      "ratio_global": 1.0152,
+      "rango_permitido": [
+        0.8,
+        1.25
+      ],
+      "ratio_por_dominio": {
+        "codigo": 0.9029,
+        "factual": 1.0436,
+        "frontera": 1.0434,
+        "gramatica": 1.0109,
+        "logica": 1.0169,
+        "trampa": 0.9944
+      }
+    },
+    "opciones_distintas": {
+      "ok": true,
+      "n_errores": 0,
+      "ids_con_error": []
+    },
+    "estratificacion": {
+      "ok": true,
+      "por_dificultad": {
+        "easy": 80,
+        "medium": 140,
+        "hard": 200,
+        "unanswerable": 60
+      },
+      "por_abstention_type": {
+        "impossible": 32,
+        "grey_zone": 28
+      },
+      "human_anchor_total": 120,
+      "human_anchor_es": 60,
+      "human_anchor_en": 60,
+      "fallos_bloques": []
+    },
+    "grupos_cv": {
+      "ok": true,
+      "distribucion_5folds": {
+        "0": 104,
+        "1": 103,
+        "2": 105,
+        "3": 78,
+        "4": 90
+      },
+      "grupos_distintos_por_dominio": {
+        "logica": 80,
+        "gramatica": 80,
+        "factual": 80,
+        "trampa": 80,
+        "codigo": 80,
+        "frontera": 80
+      }
+    },
+    "verificacion_codigo": {
+      "ok": true,
+      "n_codigo_total": 80,
+      "n_codigo_ok": 80,
+      "errores": []
+    },
+    "atemporalidad_y_separacion": {
+      "ok": true,
+      "ids_temporales_volatiles": [],
+      "solapamientos_id": [],
+      "solapamientos_prompt": []
+    }
+  }
+}
