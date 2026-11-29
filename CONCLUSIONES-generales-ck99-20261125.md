@@ -1,5 +1,8 @@
 # CK-99 — Conclusiones generales: los 12 modelos, lado a lado
 
+> [!IMPORTANT]
+> **Fe de erratas (v1.2, 2026-11-29):** Las cifras de Fase 2 en este documento histórico provenían de `resultados_f2/metricas.json`, donde `puntuar_ck99.py` v1.0 sobrescribió la semilla `1999` con `2007`. Además, `Qwen3.5-9B` corrió con el muestreador antiguo sin parchear y el argumento de Dunning–Kruger requería separar la brecha `|conf − acc|` del **True Glejser sobre residuos** y añadir tasas de error por bin. Ver las cifras corregidas de las dos semillas y los 12 modelos en [`ACTA-v1.2.md`](ACTA-v1.2.md) y [`resultados/resultados_12modelos_v1.2.json`](resultados/resultados_12modelos_v1.2.json).
+
 **Fecha:** 2026-11-25. **Método:** mismo banco de 240 ítems (`banco_fase1.jsonl`, SHA-verificado), mismo puntuador (`puntuar_ck99.py`), mismas dos semillas (1999 y 2007), temp 0.7. Fase 1 = promedio de las dos semillas; Fase 2 = agregado de las dos semillas. n = 240 por modelo.
 
 **Fuentes:** `resultados_promedio.json` (Fase 1, 9 modelos) y `resultados_f2/metricas.json` en la Legion (Fase 2, 3 modelos), leídos y verificados por Gem el 25-nov-2026.

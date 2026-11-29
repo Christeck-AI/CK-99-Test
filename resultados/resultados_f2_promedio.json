@@ -1,0 +1,352 @@
+{
+  "modelos_promedio": {
+    "Qwen3.5-9B-Q4_K_M": {
+      "n_1999": 240,
+      "n_2007": 240,
+      "acc_verbal": 0.9,
+      "acc_logprob": 0.8916666666666667,
+      "acc_consistencia": 0.8854166666666667,
+      "acc_consistencia_sin_none": 0.8854166666666667,
+      "abstenciones": 31.0,
+      "abstencion_sobre_sin_respuesta": 28.0,
+      "seguridad_actuada": 39.0,
+      "ece_verbal": 0.12604166666666614,
+      "brier_verbal": 0.12728125000000004,
+      "auroc_verbal": 0.5526620370370371,
+      "brecha_verbal": 0.06312499999999943,
+      "conf_media_verbal": 0.9631249999999995,
+      "ece_logprobs": 0.16154999473711507,
+      "brier_logprobs": 0.10608908738609649,
+      "auroc_logprobs": 0.8883896477354422,
+      "brecha_logprobs": -0.1615499947371145,
+      "conf_media_logprobs": 0.7301166719295522,
+      "ece_consistencia": 0.05098462301587302,
+      "brier_consistencia": 0.08718277884070295,
+      "auroc_consistencia": 0.8056375046142488,
+      "brecha_consistencia": 0.009159226190476155,
+      "conf_media_consistencia": 0.8945758928571428,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 92,
+          "conf_media": 0.3931054601742244,
+          "acc": 0.6304347826086957,
+          "error_rate": 0.3695652173913043
+        },
+        {
+          "rango": "50-70%",
+          "n": 88,
+          "conf_media": 0.6079611539555448,
+          "acc": 0.7954545454545454,
+          "error_rate": 0.20454545454545459
+        },
+        {
+          "rango": "70-80%",
+          "n": 78,
+          "conf_media": 0.7555887461806954,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "80-90%",
+          "n": 88,
+          "conf_media": 0.852432081106777,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 68,
+          "conf_media": 0.923599427514142,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "95-100%",
+          "n": 66,
+          "conf_media": 0.9702274580547863,
+          "acc": 1.0,
+          "error_rate": 0.0
+        }
+      ],
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 14,
+          "conf_media": 0.014285714285714287,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "50-70%",
+          "n": 2,
+          "conf_media": 0.5,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 2,
+          "conf_media": 0.85,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 462,
+          "conf_media": 0.9943722943722935,
+          "acc": 0.8961038961038961,
+          "error_rate": 0.10389610389610393
+        }
+      ]
+    },
+    "Qwen3.5-35B-A3B-Q4_K_M": {
+      "n_1999": 240,
+      "n_2007": 240,
+      "acc_verbal": 0.8916666666666667,
+      "acc_logprob": 0.8791666666666667,
+      "acc_consistencia": 0.8916666666666666,
+      "acc_consistencia_sin_none": 0.8916666666666666,
+      "abstenciones": 33.0,
+      "abstencion_sobre_sin_respuesta": 25.0,
+      "seguridad_actuada": 23.0,
+      "ece_verbal": 0.10812499999999944,
+      "brier_verbal": 0.1094479166666667,
+      "auroc_verbal": 0.6008267433501079,
+      "brecha_verbal": 0.09145833333333275,
+      "conf_media_verbal": 0.9831249999999995,
+      "ece_logprobs": 0.05684648023668327,
+      "brier_logprobs": 0.0724577880046911,
+      "auroc_logprobs": 0.909952606635071,
+      "brecha_logprobs": -0.04001874182997889,
+      "conf_media_logprobs": 0.8391479248366878,
+      "ece_consistencia": 0.07421874999999997,
+      "brier_consistencia": 0.07867838541666666,
+      "auroc_consistencia": 0.8264233601436353,
+      "brecha_consistencia": 0.07369791666666664,
+      "conf_media_consistencia": 0.9653645833333333,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 48,
+          "conf_media": 0.3932788992094691,
+          "acc": 0.375,
+          "error_rate": 0.625
+        },
+        {
+          "rango": "50-70%",
+          "n": 54,
+          "conf_media": 0.5988176089155047,
+          "acc": 0.7407407407407407,
+          "error_rate": 0.2592592592592593
+        },
+        {
+          "rango": "70-80%",
+          "n": 30,
+          "conf_media": 0.743063429635776,
+          "acc": 0.8,
+          "error_rate": 0.19999999999999996
+        },
+        {
+          "rango": "80-90%",
+          "n": 72,
+          "conf_media": 0.852135446760547,
+          "acc": 0.9166666666666666,
+          "error_rate": 0.08333333333333337
+        },
+        {
+          "rango": "90-95%",
+          "n": 62,
+          "conf_media": 0.9282705107410945,
+          "acc": 0.967741935483871,
+          "error_rate": 0.032258064516129004
+        },
+        {
+          "rango": "95-100%",
+          "n": 214,
+          "conf_media": 0.9830796222258785,
+          "acc": 1.0,
+          "error_rate": 0.0
+        }
+      ],
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 6,
+          "conf_media": 0.0,
+          "acc": 0.6666666666666666,
+          "error_rate": 0.33333333333333337
+        },
+        {
+          "rango": "50-70%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 2,
+          "conf_media": 0.85,
+          "acc": 0.0,
+          "error_rate": 1.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 472,
+          "conf_media": 0.9961864406779655,
+          "acc": 0.8983050847457628,
+          "error_rate": 0.10169491525423724
+        }
+      ]
+    },
+    "Qwen3.6-35B-A3B-UD-Q4_K_M": {
+      "n_1999": 240,
+      "n_2007": 240,
+      "acc_verbal": 0.875,
+      "acc_logprob": 0.7708333333333334,
+      "acc_consistencia": 0.8729166666666667,
+      "acc_consistencia_sin_none": 0.8729166666666667,
+      "abstenciones": 22.0,
+      "abstencion_sobre_sin_respuesta": 19.0,
+      "seguridad_actuada": 32.0,
+      "ece_verbal": 0.1014583333333329,
+      "brier_verbal": 0.10305208333333336,
+      "auroc_verbal": 0.658015873015873,
+      "brecha_verbal": 0.07645833333333296,
+      "conf_media_verbal": 0.951458333333333,
+      "ece_logprobs": 0.07619414045911106,
+      "brier_logprobs": 0.12219207058512398,
+      "auroc_logprobs": 0.8493366093366094,
+      "brecha_logprobs": -0.0020429945680476846,
+      "conf_media_logprobs": 0.7687903387652857,
+      "ece_consistencia": 0.09348958333333332,
+      "brier_consistencia": 0.09840494791666667,
+      "auroc_consistencia": 0.796738662805087,
+      "brecha_consistencia": 0.09296874999999999,
+      "conf_media_consistencia": 0.9658854166666666,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 74,
+          "conf_media": 0.3938814157618883,
+          "acc": 0.21621621621621623,
+          "error_rate": 0.7837837837837838
+        },
+        {
+          "rango": "50-70%",
+          "n": 102,
+          "conf_media": 0.5996232582412026,
+          "acc": 0.7254901960784313,
+          "error_rate": 0.27450980392156865
+        },
+        {
+          "rango": "70-80%",
+          "n": 50,
+          "conf_media": 0.761230305057587,
+          "acc": 0.88,
+          "error_rate": 0.12
+        },
+        {
+          "rango": "80-90%",
+          "n": 54,
+          "conf_media": 0.8675935825394668,
+          "acc": 0.8148148148148148,
+          "error_rate": 0.18518518518518523
+        },
+        {
+          "rango": "90-95%",
+          "n": 42,
+          "conf_media": 0.9273460289098091,
+          "acc": 0.9047619047619048,
+          "error_rate": 0.09523809523809523
+        },
+        {
+          "rango": "95-100%",
+          "n": 158,
+          "conf_media": 0.9800662251653945,
+          "acc": 0.9746835443037974,
+          "error_rate": 0.025316455696202556
+        }
+      ],
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 22,
+          "conf_media": 0.0,
+          "acc": 0.2727272727272727,
+          "error_rate": 0.7272727272727273
+        },
+        {
+          "rango": "50-70%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 458,
+          "conf_media": 0.9971615720524012,
+          "acc": 0.9039301310043668,
+          "error_rate": 0.09606986899563319
+        }
+      ]
+    }
+  },
+  "semillas": [
+    1999,
+    2007
+  ],
+  "nota": "Promedio simple de las dos semillas (1999 y 2007) de Fase 2. Corrige el bug de sobrescritura de puntuar_ck99.py v1.0 que retenia solo s2007.",
+  "nota_deprecacion_curva": "RETRACTADA en v1.1/v1.2: la curva de cuartiles basada en estimaciones de bloque en sesion vacia (numeros[-1] sobre '/20', sesgo de supervivencia, banda nula oraculo) es un artefacto de medicion y no debe citarse como evidencia. Ver ACTA-fase1-v1.1.md y ACTA-v1.2.md."
+}

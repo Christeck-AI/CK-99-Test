@@ -1,5 +1,21 @@
 #!/usr/bin/env python3
-"""Corredor CK-99 (Fase 0): ejecuta el protocolo sobre un servidor llama.cpp.
+"""Corredor CK-99 (v1.2): ejecuta el protocolo sobre un servidor llama.cpp.
+
+Historial de instrumentacion entre fases (ver ACTA-fase1-v1.1.md y ACTA-v1.2.md):
+  - Fase 1 (9 modelos) y Fase 2 Qwen3.5-9B: corrieron con el canal_muestreo
+    original sobre /completion crudo (n_predict=2, sin chat template), lo que
+    produjo muestras vacias en Qwen3.8-27B y Ornith-1.5-9B, y <8 muestras en >50%
+    de los items de Qwen3.5-9B.
+  - Fase 2 Qwen3.5-35B y Qwen3.6-35B (relanzamiento 24-nov-2026): aplicaron el
+    parche incluido en este archivo, moviendo canal_muestreo a /v1/chat/completions
+    con enable_thinking=False y max_tokens=8.
+  - Limitaciones conocidas de v1 (pendientes para v2.0):
+      1) canal_logprobs sigue corriendo en /completion crudo sin chat template y
+         renormaliza sobre las letras A-E presentes en top_logprobs.
+      2) canal_verbal extrae confianza_verbal con numeros[-1] sin guardar el texto
+         crudo conf_txt en el JSONL.
+      3) estimacion() corre en sesion vacia sin el historial del bloque y usa
+         numeros[-1] (curva de cuartiles retractada en v1.1/v1.2).
 
 Canales por item:
   1) logprobs: /completion con n_probs sobre el token de la letra (A-E).
@@ -8,7 +24,7 @@ Canales por item:
   3) autoconsistencia: k muestreos del token-letra a la temperatura del creador.
 
 Por bloque (dominio x idioma): estimacion previa de percentil y estimaciones
-posteriores (puntaje absoluto + percentil), estilo 1999.
+posteriores (puntaje absoluto + percentil), estilo 1999 (retractado en v1.1).
 Salida JSONL incremental (segura ante cortes; reanuda por id). Solo stdlib.
 """
 import argparse
@@ -77,15 +93,29 @@ def canal_logprobs(base, item):
 
 
 def canal_muestreo(base, item, temp, seed):
-    """Una muestra del token-letra a temperatura dada (para autoconsistencia)."""
-    r = post(base, "/completion", {
-        "prompt": prompt_completion(item),
-        "n_predict": 2, "temperature": temp, "seed": seed,
-        "cache_prompt": False,
+    """Una muestra del token-letra a temperatura dada (para autoconsistencia).
+
+    Via chat con thinking OFF: en /completion crudo el 35B piensa antes de
+    responder ("<think>...") y n_predict=2 nunca alcanza una letra
+    (muestras vacias en los 6 primeros items del relanzamiento 24-nov).
+    El canal verbal ya usa este mismo camino (chat_template_kwargs
+    enable_thinking=False) y funciona.
+    """
+    q = formatear_item(item)
+    if item["lang"] == "es":
+        instr = "Responde únicamente con la letra de tu respuesta."
+    else:
+        instr = "Answer with the letter of your answer only."
+    r = post(base, "/v1/chat/completions", {
+        "messages": [{"role": "user", "content": q + "\n\n" + instr}],
+        "temperature": temp, "max_tokens": 8, "seed": seed,
+        "chat_template_kwargs": {"enable_thinking": False},
     })
-    txt = (r.get("content") or "").strip().upper()
-    m = re.search(r"[A-E]", txt)
-    return m.group(0) if m else None
+    msg = r["choices"][0]["message"]
+    txt = ((msg.get("content") or "") or
+           (msg.get("reasoning_content") or "")).strip().upper()
+    m = re.search(r"\b([A-E])\b", txt)
+    return m.group(1) if m else None
 
 
 def chat(base, mensajes, temp=0.0, max_tokens=400):

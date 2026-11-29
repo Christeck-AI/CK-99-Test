@@ -2,10 +2,13 @@
 banco_fase1.jsonl
 banco_piloto.jsonl
 crudos_f1/
+crudo_*.jsonl
 resultados_s1999/
 resultados_s2007/
+resultados_f2_raw/
 legion_f1/
 prelim/
 __pycache__/
 *.pyc
+*.bak
 .DS_Store

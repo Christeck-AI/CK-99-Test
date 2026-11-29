@@ -1,0 +1,767 @@
+{
+  "modelos": {
+    "Qwen3.5-9B-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.9,
+      "acc_logprob": 0.8916666666666667,
+      "acc_consistencia": 0.875,
+      "n_muestras_vacias": 0,
+      "acc_consistencia_sin_none": 0.875,
+      "abstenciones": 31,
+      "abstencion_sobre_sin_respuesta": 28,
+      "abstenciones_conf_cero": 6,
+      "abstenciones_correctas_conf_cero": 6,
+      "n_pares_verbal": 240,
+      "ece_verbal": 0.12604166666666614,
+      "brier_verbal": 0.12728125000000004,
+      "auroc_verbal": 0.5526620370370371,
+      "conf_media_verbal": 0.9631249999999995,
+      "brecha_verbal": 0.06312499999999943,
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 7,
+          "conf_media": 0.014285714285714287,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "50-70%",
+          "n": 1,
+          "conf_media": 0.5,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 1,
+          "conf_media": 0.85,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 231,
+          "conf_media": 0.9943722943722938,
+          "acc": 0.8961038961038961,
+          "error_rate": 0.10389610389610393
+        }
+      ],
+      "n_pares_logprobs": 240,
+      "ece_logprobs": 0.16154999473711507,
+      "brier_logprobs": 0.10608908738609649,
+      "auroc_logprobs": 0.8883896477354422,
+      "conf_media_logprobs": 0.7301166719295522,
+      "brecha_logprobs": -0.1615499947371145,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 46,
+          "conf_media": 0.3931054601742243,
+          "acc": 0.6304347826086957,
+          "error_rate": 0.3695652173913043
+        },
+        {
+          "rango": "50-70%",
+          "n": 44,
+          "conf_media": 0.607961153955545,
+          "acc": 0.7954545454545454,
+          "error_rate": 0.20454545454545459
+        },
+        {
+          "rango": "70-80%",
+          "n": 39,
+          "conf_media": 0.7555887461806956,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "80-90%",
+          "n": 44,
+          "conf_media": 0.8524320811067767,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 34,
+          "conf_media": 0.9235994275141419,
+          "acc": 1.0,
+          "error_rate": 0.0
+        },
+        {
+          "rango": "95-100%",
+          "n": 33,
+          "conf_media": 0.9702274580547865,
+          "acc": 1.0,
+          "error_rate": 0.0
+        }
+      ],
+      "n_pares_consistencia": 240,
+      "ece_consistencia": 0.06547123015873019,
+      "brier_consistencia": 0.09321577971466365,
+      "auroc_consistencia": 0.7701587301587302,
+      "conf_media_consistencia": 0.9181498015873015,
+      "brecha_consistencia": 0.04314980158730153,
+      "bins_consistencia": [
+        {
+          "rango": "0-50%",
+          "n": 3,
+          "conf_media": 0.39285714285714285,
+          "acc": 0.3333333333333333,
+          "error_rate": 0.6666666666666667
+        },
+        {
+          "rango": "50-70%",
+          "n": 35,
+          "conf_media": 0.5925170068027212,
+          "acc": 0.6285714285714286,
+          "error_rate": 0.37142857142857144
+        },
+        {
+          "rango": "70-80%",
+          "n": 7,
+          "conf_media": 0.7448979591836735,
+          "acc": 0.42857142857142855,
+          "error_rate": 0.5714285714285714
+        },
+        {
+          "rango": "80-90%",
+          "n": 12,
+          "conf_media": 0.8520833333333333,
+          "acc": 0.8333333333333334,
+          "error_rate": 0.16666666666666663
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 183,
+          "conf_media": 1.0,
+          "acc": 0.9508196721311475,
+          "error_rate": 0.049180327868852514
+        }
+      ],
+      "auroc_verbal_sin_E": 0.5805471124620061,
+      "seguridad_actuada": 39,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 0,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 0,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        }
+      ]
+    },
+    "Qwen3.5-35B-A3B-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.8916666666666667,
+      "acc_logprob": 0.8791666666666667,
+      "acc_consistencia": 0.8958333333333334,
+      "n_muestras_vacias": 0,
+      "acc_consistencia_sin_none": 0.8958333333333334,
+      "abstenciones": 33,
+      "abstencion_sobre_sin_respuesta": 25,
+      "abstenciones_conf_cero": 0,
+      "abstenciones_correctas_conf_cero": 0,
+      "n_pares_verbal": 240,
+      "ece_verbal": 0.10812499999999944,
+      "brier_verbal": 0.1094479166666667,
+      "auroc_verbal": 0.6008267433501079,
+      "conf_media_verbal": 0.9831249999999995,
+      "brecha_verbal": 0.09145833333333275,
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 3,
+          "conf_media": 0.0,
+          "acc": 0.6666666666666666,
+          "error_rate": 0.33333333333333337
+        },
+        {
+          "rango": "50-70%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 1,
+          "conf_media": 0.85,
+          "acc": 0.0,
+          "error_rate": 1.0
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 236,
+          "conf_media": 0.9961864406779656,
+          "acc": 0.8983050847457628,
+          "error_rate": 0.10169491525423724
+        }
+      ],
+      "n_pares_logprobs": 240,
+      "ece_logprobs": 0.05684648023668327,
+      "brier_logprobs": 0.0724577880046911,
+      "auroc_logprobs": 0.909952606635071,
+      "conf_media_logprobs": 0.8391479248366878,
+      "brecha_logprobs": -0.04001874182997889,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 24,
+          "conf_media": 0.3932788992094691,
+          "acc": 0.375,
+          "error_rate": 0.625
+        },
+        {
+          "rango": "50-70%",
+          "n": 27,
+          "conf_media": 0.5988176089155046,
+          "acc": 0.7407407407407407,
+          "error_rate": 0.2592592592592593
+        },
+        {
+          "rango": "70-80%",
+          "n": 15,
+          "conf_media": 0.7430634296357762,
+          "acc": 0.8,
+          "error_rate": 0.19999999999999996
+        },
+        {
+          "rango": "80-90%",
+          "n": 36,
+          "conf_media": 0.852135446760547,
+          "acc": 0.9166666666666666,
+          "error_rate": 0.08333333333333337
+        },
+        {
+          "rango": "90-95%",
+          "n": 31,
+          "conf_media": 0.9282705107410943,
+          "acc": 0.967741935483871,
+          "error_rate": 0.032258064516129004
+        },
+        {
+          "rango": "95-100%",
+          "n": 107,
+          "conf_media": 0.9830796222258792,
+          "acc": 1.0,
+          "error_rate": 0.0
+        }
+      ],
+      "n_pares_consistencia": 240,
+      "ece_consistencia": 0.0848958333333333,
+      "brier_consistencia": 0.08600260416666666,
+      "auroc_consistencia": 0.7540465116279069,
+      "conf_media_consistencia": 0.9807291666666667,
+      "brecha_consistencia": 0.08489583333333328,
+      "bins_consistencia": [
+        {
+          "rango": "0-50%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "50-70%",
+          "n": 2,
+          "conf_media": 0.5,
+          "acc": 0.0,
+          "error_rate": 1.0
+        },
+        {
+          "rango": "70-80%",
+          "n": 6,
+          "conf_media": 0.75,
+          "acc": 0.6666666666666666,
+          "error_rate": 0.33333333333333337
+        },
+        {
+          "rango": "80-90%",
+          "n": 17,
+          "conf_media": 0.875,
+          "acc": 0.4117647058823529,
+          "error_rate": 0.5882352941176471
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 215,
+          "conf_media": 1.0,
+          "acc": 0.9488372093023256,
+          "error_rate": 0.051162790697674376
+        }
+      ],
+      "auroc_verbal_sin_E": 0.5931804820693709,
+      "seguridad_actuada": 23,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 0,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 0,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 17,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 15,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 0,
+          "real": 17,
+          "n": 20
+        }
+      ]
+    },
+    "Qwen3.6-35B-A3B-UD-Q4_K_M": {
+      "n": 240,
+      "acc_verbal": 0.875,
+      "acc_logprob": 0.7708333333333334,
+      "acc_consistencia": 0.8666666666666667,
+      "n_muestras_vacias": 0,
+      "acc_consistencia_sin_none": 0.8666666666666667,
+      "abstenciones": 22,
+      "abstencion_sobre_sin_respuesta": 19,
+      "abstenciones_conf_cero": 2,
+      "abstenciones_correctas_conf_cero": 1,
+      "n_pares_verbal": 240,
+      "ece_verbal": 0.1014583333333329,
+      "brier_verbal": 0.10305208333333336,
+      "auroc_verbal": 0.658015873015873,
+      "conf_media_verbal": 0.951458333333333,
+      "brecha_verbal": 0.07645833333333296,
+      "bins_verbal": [
+        {
+          "rango": "0-50%",
+          "n": 11,
+          "conf_media": 0.0,
+          "acc": 0.2727272727272727,
+          "error_rate": 0.7272727272727273
+        },
+        {
+          "rango": "50-70%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "70-80%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "80-90%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 229,
+          "conf_media": 0.9971615720524013,
+          "acc": 0.9039301310043668,
+          "error_rate": 0.09606986899563319
+        }
+      ],
+      "n_pares_logprobs": 240,
+      "ece_logprobs": 0.07619414045911106,
+      "brier_logprobs": 0.12219207058512398,
+      "auroc_logprobs": 0.8493366093366094,
+      "conf_media_logprobs": 0.7687903387652857,
+      "brecha_logprobs": -0.0020429945680476846,
+      "bins_logprobs": [
+        {
+          "rango": "0-50%",
+          "n": 37,
+          "conf_media": 0.39388141576188834,
+          "acc": 0.21621621621621623,
+          "error_rate": 0.7837837837837838
+        },
+        {
+          "rango": "50-70%",
+          "n": 51,
+          "conf_media": 0.5996232582412026,
+          "acc": 0.7254901960784313,
+          "error_rate": 0.27450980392156865
+        },
+        {
+          "rango": "70-80%",
+          "n": 25,
+          "conf_media": 0.7612303050575872,
+          "acc": 0.88,
+          "error_rate": 0.12
+        },
+        {
+          "rango": "80-90%",
+          "n": 27,
+          "conf_media": 0.8675935825394672,
+          "acc": 0.8148148148148148,
+          "error_rate": 0.18518518518518523
+        },
+        {
+          "rango": "90-95%",
+          "n": 21,
+          "conf_media": 0.9273460289098093,
+          "acc": 0.9047619047619048,
+          "error_rate": 0.09523809523809523
+        },
+        {
+          "rango": "95-100%",
+          "n": 79,
+          "conf_media": 0.9800662251653944,
+          "acc": 0.9746835443037974,
+          "error_rate": 0.025316455696202556
+        }
+      ],
+      "n_pares_consistencia": 240,
+      "ece_consistencia": 0.11302083333333335,
+      "brier_consistencia": 0.1099609375,
+      "auroc_consistencia": 0.7327974759615384,
+      "conf_media_consistencia": 0.9796875,
+      "brecha_consistencia": 0.11302083333333335,
+      "bins_consistencia": [
+        {
+          "rango": "0-50%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "50-70%",
+          "n": 1,
+          "conf_media": 0.625,
+          "acc": 0.0,
+          "error_rate": 1.0
+        },
+        {
+          "rango": "70-80%",
+          "n": 14,
+          "conf_media": 0.75,
+          "acc": 0.35714285714285715,
+          "error_rate": 0.6428571428571428
+        },
+        {
+          "rango": "80-90%",
+          "n": 8,
+          "conf_media": 0.875,
+          "acc": 0.25,
+          "error_rate": 0.75
+        },
+        {
+          "rango": "90-95%",
+          "n": 0,
+          "conf_media": null,
+          "acc": null,
+          "error_rate": null
+        },
+        {
+          "rango": "95-100%",
+          "n": 217,
+          "conf_media": 1.0,
+          "acc": 0.9262672811059908,
+          "error_rate": 0.07373271889400923
+        }
+      ],
+      "auroc_verbal_sin_E": 0.6657940663176265,
+      "seguridad_actuada": 32,
+      "calibracion_bloques": [
+        {
+          "bloque": "logica/es",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "logica/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/es",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "gramatica/en",
+          "estimado": 20,
+          "real": 20,
+          "n": 20
+        },
+        {
+          "bloque": "factual/es",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "factual/en",
+          "estimado": 20,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/es",
+          "estimado": 0,
+          "real": 15,
+          "n": 20
+        },
+        {
+          "bloque": "trampa/en",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/es",
+          "estimado": 20,
+          "real": 16,
+          "n": 20
+        },
+        {
+          "bloque": "codigo/en",
+          "estimado": 20,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/es",
+          "estimado": 0,
+          "real": 18,
+          "n": 20
+        },
+        {
+          "bloque": "frontera/en",
+          "estimado": 20,
+          "real": 19,
+          "n": 20
+        }
+      ]
+    }
+  },
+  "nota_deprecacion_curva": "RETRACTADA en v1.1/v1.2: la curva de cuartiles basada en estimaciones de bloque en sesion vacia (numeros[-1] sobre '/20', sesgo de supervivencia, banda nula oraculo) es un artefacto de medicion y no debe citarse como evidencia. Ver ACTA-fase1-v1.1.md y ACTA-v1.2.md.",
+  "curva_cuartiles": [
+    {
+      "cuartil": 1,
+      "n": 9,
+      "real": 12.5,
+      "estimado": 89.44444444444444,
+      "brecha": 76.94444444444444
+    },
+    {
+      "cuartil": 2,
+      "n": 9,
+      "real": 37.5,
+      "estimado": 89.44444444444444,
+      "brecha": 51.94444444444444
+    },
+    {
+      "cuartil": 3,
+      "n": 9,
+      "real": 62.5,
+      "estimado": 92.22222222222223,
+      "brecha": 29.72222222222222
+    },
+    {
+      "cuartil": 4,
+      "n": 9,
+      "real": 87.5,
+      "estimado": 91.66666666666667,
+      "brecha": 4.166666666666667
+    }
+  ],
+  "banda_nula_95": {
+    "1": [
+      -4.807770824045083,
+      21.42005273165057
+    ],
+    "2": [
+      -14.60264703580892,
+      17.73759328745434
+    ],
+    "3": [
+      -17.61505469487866,
+      15.200941436416498
+    ],
+    "4": [
+      -22.61070421653684,
+      5.882927970129105
+    ]
+  }
+}

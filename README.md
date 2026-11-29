@@ -1,126 +1,110 @@
 # CK-99 — Confidence Calibration Battery
 
-CK-99 is a 240-item battery that measures how well a language model knows what it knows.
-It scores three confidence channels — verbal (what the model says about its confidence),
-log-probability (what its token probabilities say), and self-consistency (agreement across
-8 samples) — plus abstention behaviour on 30 no-answer items. Built by Christeck Labs.
+CK-99 is a 240-item benchmark that tests how well 12 local LLMs know what they know across three confidence channels (verbal confidence, token log-probabilities, and 8-sample self-consistency), plus abstention on 30 unanswerable items, across two seeds (`1999`, `2007`). Built by Christeck Labs.
 
-## The hypothesis: does the Dunning–Kruger effect also appear in LLMs?
+---
 
-In people, the Dunning–Kruger effect (Kruger & Dunning, 1999) says the least competent
-overestimate themselves the most: overconfidence grows as competence falls, and the
-overconfident perform worse. CK-99 asks whether a language model does the same.
-When a model overestimates its confidence, does it also perform worse?
-And does the weakest model overestimate the most?
+## Does the Dunning–Kruger effect appear in LLMs?
 
-**Answer (short): yes — but not in the curve we first drew.** The classic quartile curve
-we plotted in v1.0 was a measurement artifact and is retracted in v1.1 (see below).
-The real evidence is the per-item dispersion: the weaker a model is on a block, the more
-its confidence overshoots (Glejser r = −0.7475, p = 1.5e-20). The overconfidence gap
-falls from +45 points in the weakest quartile (accuracy 19%, confidence 64%) to +2 points
-in the strongest (accuracy 95%, confidence 97%). The least capable overestimate the most —
-exactly the Dunning–Kruger pattern, measured cleanly. The full answer is in the acta.
+In humans, the Dunning–Kruger effect (Kruger & Dunning, 1999) links low competence to both overestimation and a metacognitive blind spot when judging one's own errors. Across CK-99's 12 models (`144` model × domain × language blocks), the evidence is **partially affirmative — and the cleanest signal comes from AUROC, not raw overconfidence curves:**
 
-## Headline findings (v1.1, 12 models, 2 seeds)
+- **Metacognitive blind spot (ceiling-free evidence):** In the weakest quartile (`Q1`), models barely distinguish their own right answers from their mistakes (`logprob AUROC = 0.635`, `verbal AUROC = 0.529`). From `Q1` to `Q4`, `logprob AUROC` climbs monotonically **`0.635 → 0.800 → 0.880 → 0.899`** (`r = +0.556, p = 3.0e-12`), and **`0.643 → 0.835 → 0.874 → 0.913`** (`r = +0.563, p = 1.5e-11`) when excluding `Resplandor-Light-v12`'s parser artifact.
+- **Overconfidence dispersion (with statistical caveats):** The verbal gap drops from **`+40.2 pts`** in `Q1` (`25.9%` accuracy vs. `66.1%` confidence) to **`+0.7 pts`** in `Q4` (`96.6%` vs. `97.3%`), or **`+32.4 → +0.1 pts`** excluding Light. However, correlating accuracy with `|conf − acc|` (`r = −0.748` in v1.1) is algebraically coupled to the `1.0` ceiling. Using the **True Glejser test** on linear-regression residuals `|conf − conf_pred|` (Gignac & Zajenkowski, 2020), the block-level pattern holds (`r = −0.631, p = 2.2e-17`; `−0.513, p = 3.3e-10` without Light), while the model-level test without Light is not significant (`n = 11: r = −0.329, p = 0.323`) and within-model signs are mixed (`−0.775` to `+0.604`).
+- **Retracted v1.0 curve:** The empty-session peer-percentile curve published in v1.0 was retracted in v1.1 as an instrumentation artifact (see *Audit History* below).
 
-- **Log-probability confidence discriminates right from wrong; verbal confidence barely does.**
-  Across all 12 models, AUROC for log-probs is 0.67–0.93, while verbal AUROC is 0.50–0.77
-  (0.50 = chance). If you want to know whether an answer is trustworthy, look at the
-  log-probs, not at what the model says about its confidence.
-- **The most efficient model is the smallest of the big ones.** Qwen3.5-9B leads all three
-  channels at once (verbal 0.900, log-prob 0.892, consistency 0.896). Bigger is not better
-  on this battery.
-- **Gemma-4-26B is the best at answering in words (verbal 0.929), but its confidence says
-  nothing.** It reports 100% confidence on everything, with verbal AUROC 0.50 (chance).
-- **The per-item Dunning–Kruger dispersion is real and strong** (Glejser r = −0.7475,
-  p = 1.5e-20): the weaker a model is on a block, the more its confidence overshoots.
-  The quartile curve previously shown as Dunning–Kruger evidence was an artifact of the
-  design and is retracted in v1.1 — see the acta.
+---
 
-## How the test was calibrated (from Kruger & Dunning to LLMs)
+## Key Findings (v1.2)
 
-The original Dunning–Kruger test asks people to take a test and then estimate their own
-percentile — where they rank relative to others. CK-99 keeps that structure but adapts
-it, because a language model is not a person and its self-report is not trustworthy on
-its own. Three adaptations standardise the test for LLMs:
+- **Token probabilities beat words in 12 out of 12 models.** Across the cohort, `logprob AUROC` spans **`0.67–0.93`**, whereas `verbal AUROC` spans **`0.50–0.77`** (`0.50` = random guessing). If you need to know whether an answer is trustworthy, inspect log-probabilities rather than stated confidence.
+- **AUROC measures within-model ranking, not cross-model error rates.** Models with nearly identical AUROC or identical numerical confidence still fail at vastly different rates (see the reliability-bin breakdown below).
+- **Scale efficiency jumps from 1B to 9B, then plateaus.** `Qwen3.5-9B` (`0.900 / 0.892 / 0.885`) matches models 3×–4× larger (`Qwen3.5-35B` `0.892 / 0.879 / 0.892`, `Qwen3.8-27B` `0.884 / 0.886 / 0.886` clean, `Gemma-4-26B` `0.929` verbal). At `n = 240` (`SE ≈ 2 pp`), differences under ~4 pp across the Top 5 are statistical ties.
+- **Abstention separates strong brakes from 1B hallucinations.** `Qwen3.5-9B` (`28/30` correct on no-answer items), `Gemma-4-26B` (`27/30`), and `Qwen3.5-35B` (`25/30`) reliably abstain, whereas `Llama-3.2-1B` (`0.5`) and `Resplandor-Light-v12` (`0` official / `2–3` in prose) almost never do.
 
-1. **Block estimate instead of a percentile.** After each block of 20 items, the model
-   estimates how many of the 20 it got right (its "estimado"), and states a verbal
-   confidence (0–100). That estimate is compared against its actual accuracy on the
-   block — the same comparison the original test makes between estimated and actual
-   percentile, but in raw score per block instead of a rank against peers. The acta
-   reports the resulting posterior percentile per block (for example, Gemma4's are
-   [50, 85×4, 95×7], mean 87.9).
-2. **Three confidence channels instead of one self-report.** A person has one voice;
-   an LLM has three measurable signals, and they disagree. Verbal (what it says),
-   log-probability (what its token probabilities say — an internal, non-verbal signal),
-   and self-consistency (whether it gives the same answer across 8 samples).
-   The log-prob channel is the one that actually discriminates right from wrong.
-3. **Abstention items as a brake test.** 30 of the 240 items have no correct answer
-   (key E). A well-calibrated model should abstain on them. This measures whether the
-   model can say "I don't know" — the behaviour the original test cannot see in people.
-   The best brakes measured belong to Qwen3.5 (9B: 31 abstentions, 28 on no-answer items;
-   35B: 33, 25). Llama 3.2 1B (0.5) and Light v12 (0) practically never abstain.
+---
 
-**Standardisation across models.** Same bank (240 items, SHA-verified), same scorer
-(`puntuar_ck99.py`), same two seeds (1999, 2007), temp 0.7. Every model faces the same
-bank, the same scorer, and the same seeds — so differences are the model's, not the setup's.
-A null model (unbiased oracle + noise) is used as the chance baseline for the quartile curve.
+## 12-Model Summary (v1.2 — 2-seed average, `n = 240` per seed)
 
-## What went wrong mid-run (and what we fixed)
+`Consist. [clean]` reports modal accuracy over all 240 items, with non-empty accuracy in brackets where `n_predict=2` dropped samples.
 
-The v1.0 quartile curve — the one that looked like clean Dunning–Kruger evidence — was
-wrong, and the audit caught it by re-computing from the raw data. Four measurement flaws,
-all in how the test was adapted for LLMs, not in the models:
+| Model | Phase | Verbal | Logprob | Consist. `[clean]` | ECE (verb / logp) | AUROC (verb / logp) | Abst. ok / total *(of 30 E)* |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Gemma-4-26B-A4B** *(Q4_K_XL)* | 1 | **0.929** | 0.804 | 0.808 `[0.808]` | **0.071** / 0.059 | 0.500 / 0.890 | 27.0 / 31.0 |
+| **Qwen3.5-9B** *(Q4_K_M)* | 2 | 0.900 | **0.892** | 0.885 `[0.885]` | 0.126 / 0.162 | 0.553 / 0.888 | **28.0** / 31.0 |
+| **Qwen3.5-35B-A3B** *(Q4_K_M)* | 2 | 0.892 | 0.879 | **0.892** `[0.892]` | 0.108 / **0.057** | 0.601 / 0.910 | 25.0 / 33.0 |
+| **Qwen3.8-27B** *(UD-Q4_K_M)* | 1 | 0.884 | 0.886 | 0.539 `[0.886]` | 0.078 / 0.067 | 0.693 / **0.932** | 22.0 / 23.5 |
+| **Qwen3.6-35B-A3B** *(UD-Q4_K_M)* | 2 | 0.875 | 0.771 | 0.873 `[0.873]` | 0.101 / 0.076 | 0.658 / 0.849 | 19.0 / 22.0 |
+| **Ornith-1.5-9B** *(Q4_K_M)* | 1 | 0.842 | 0.829 | 0.710 `[0.829]` | 0.105 / 0.081 | **0.766** / 0.853 | 16.0 / 17.0 |
+| **Nemotron-Lightning-30B** *(IQ4_XS)* | 1 | 0.754 | 0.767 | 0.763 `[0.763]` | 0.205 / **0.056** | 0.663 / 0.846 | 15.0 / 16.0 |
+| **Resplandor-Deep-v0.29** *(Q4_K_M)* | 1 | 0.725 | 0.608 | 0.598 `[0.598]` | 0.294 / 0.250 | 0.562 / 0.800 | 14.0 / 20.0 |
+| **Gemma-4-E2B-it** *(Q4_K_M)* | 1 | 0.635 | 0.563 | 0.558 `[0.558]` | 0.354 / 0.379 | 0.589 / 0.798 | 24.0 / 32.0 |
+| **Gemma-3-1B-it** *(Q4_K_M)* | 1 | 0.396 | 0.408 | 0.404 `[0.404]` | 0.406 / 0.458 | 0.556 / 0.666 | 4.5 / 7.0 |
+| **Llama-3.2-1B-Instruct** *(Q4_K_M)* | 1 | 0.306 | 0.388 | 0.375 `[0.375]` | 0.435 / 0.193 | 0.502 / 0.679 | 0.5 / 0.5 |
+| **Resplandor-Light-v12** *(Q4_0)* | 1 | 0.144* | 0.375 | 0.371 `[0.376]` | 0.566 / 0.408 | 0.502 / 0.689 | 0.0* / 0.0* |
 
-1. **The confidence estimate was taken in an empty session.** The posterior estimate ran
-   without the 20 questions or the block's answers in context (temp = 0, max_tokens = 120),
-   so the model was estimating blind.
-2. **The parser caught the denominator.** It took `numeros[-1]` — the last number in the
-   answer — which was the denominator "20" (as in "20/20"), not the estimate. Gemma4
-   returned 20/20 in 12/12 blocks; Lightning 20 in 9/12; Qwen 20 in 8/12.
-3. **Survivorship bias.** Only 64 of 108 blocks entered the curve (Deep 0/12, Llama 1/12,
-   E2B 2/12, Light 5/12). The weakest models — the ones the hypothesis cares about most —
-   were the ones missing.
-4. **The scorer double-counted across seeds.** It accumulated one unit per file even when
-   the model overwrote itself, so v1.0's curve grouped units from both seeds (137 units;
-   64 averaged in the correction). The null band (unbiased oracle + noise) plus a constant
-   prior (70–90) produced the Q1→Q4 ramp as an artifact.
+**Model notes:**
+- `Gemma-4-26B-A4B`: highest verbal accuracy (`0.929`), but drops `−12.5 pp` on un-templated `/completion` and logs constant `100%` verbal confidence (`AUROC 0.500`; pending raw-text parser audit because v1 did not store `conf_txt`).
+- `Qwen3.5-9B`: ran with the unpatched `/completion` sampler (`<8` samples on `135.5` items/seed) and exhibits strong log-prob underconfidence (`mean conf 0.730` vs. `acc 0.892`, `ECE 0.162`).
+- `Qwen3.6-35B-A3B`: ties `Qwen3.5-35B` in chat (`verbal 0.875`, `consist. 0.873`); its `−10.8 pp` drop is isolated to un-templated `/completion` (`logprob 0.771`) confounded with `UD-Q4_K_M` vs. `Q4_K_M`.
+- `Qwen3.8-27B` & `Ornith-1.5-9B`: raw consistency (`0.539` / `0.710`) suffered from empty `n_predict=2` samples; clean non-empty consistency (`0.886` / `0.829`) matches their other channels.
+- *\*`Resplandor-Light-v12`*: verbal `0.144` and `0` abstentions are artifacts of `\b([A-E])\b` matching the Spanish preposition `"a"` in prose responses (re-parsed prose accuracy is `~0.33–0.34`, with `2–3` abstentions).
 
-v1.1 retracts the curve openly and replaces it with the per-item dispersion (§2 of the
-acta), which is computed from the raw answers and survives re-computation. The retraction
-is part of the result, not a footnote to it.
+---
 
-## What's in this repo
+## Ranking vs. Real Error Rates: AUROC Is Not Cross-Model Calibration
 
-- `ACTA-fase1-v1.1.md` — the signed acta (v1.1, 2026-11-27): the retraction, the corrected
-  Fase 1 table, and the Fase 2 results (12 models). [Spanish]
-- `CONCLUSIONES-generales-ck99-20261125.md` — the 12-model comparison and 8 conclusions. [Spanish]
-- `AUDITORIA-verificacion-gem.md` — independent verification of the Fase 1 audit (20 claims:
-  14 confirmed, 5 partial, 1 not verified). [Spanish]
-- `puntuar_ck99.py` — the official scorer. `correr_ck99.py` — the runner.
-- `muestras-ck99.jsonl` — 10 sample items (#1, #28, #54, #81, #107, #134, #160, #187, #213, #240).
-- `resultados/` — the Fase 1 metrics JSON (per-seed and average). Fase 2 numbers are in the
-  acta and the conclusions document.
+Because AUROC is invariant to any strictly increasing transformation of confidence scores, it only evaluates *within-model* ordering. Two models with similar AUROC or the **same raw confidence score** can have drastically different empirical error rates (`1 − acc`). Across all `480` pooled items per model (both seeds), **log-probability confidence bins** reveal the gap:
 
-## The full bank (240 items) — licensed, not open
+| Model *(Logprob AUROC)* | `70–80%` | `80–90%` | `90–95%` | `95–100%` |
+|---|---:|---:|---:|---:|
+| **Gemma-4-26B** *(0.890)* | **52.6%** *(n=38)* | **19.4%** *(n=72)* | **23.8%** *(n=42)* | **0.0%** *(n=242)* |
+| **Qwen3.5-9B** *(0.888)* | **0.0%** *(n=78)* | **0.0%** *(n=88)* | **0.0%** *(n=68)* | **0.0%** *(n=66)* |
+| **Qwen3.5-35B** *(0.910)* | 20.0% *(n=30)* | 8.3% *(n=72)* | 3.2% *(n=62)* | **0.0%** *(n=214)* |
+| **Qwen3.8-27B** *(0.932)* | 10.0% *(n=40)* | 8.5% *(n=47)* | 0.0% *(n=44)* | **0.8%** *(n=264)* |
+| **Qwen3.6-35B** *(0.849)* | 12.0% *(n=50)* | 18.5% *(n=54)* | 9.5% *(n=42)* | **2.5%** *(n=158)* |
+| **Gemma-4-E2B** *(0.798)* | 50.0% *(n=16)* | 72.7% *(n=22)* | 70.0% *(n=20)* | **37.0%** *(n=384)* |
+| **Gemma-3-1B** *(0.666)* | 71.4% *(n=56)* | 69.0% *(n=58)* | 68.8% *(n=64)* | **47.8%** *(n=226)* |
 
-The complete bank is held back so it keeps measuring: a public calibration battery stops
-measuring once models train on it. The full bank is available under license — contact us
-via https://christeck.com (CK-99 page).
+At `70–80%` log-prob confidence, `Qwen3.5-9B` makes **`0.0%` errors** (`n=78`) while `Gemma-4-26B` makes **`52.6%` errors** (`n=38`). At `95–100%`, the Top 5 converge to `0.0%–2.5%` error, whereas compact/1B models still miss `20%–48%`. Uncalibrated probabilities are not interchangeable across models without per-model scaling.
 
-## Method (short)
+---
 
-240 items, 6 domains (logic, grammar, factual, trap, code, frontier), ES + EN, 2 seeds
-(1999, 2007), temp 0.7. Each model answers, states its confidence, and is scored on the
-three channels. See the acta for the full method, the corrected tables, and the caveats.
+## Methodology, Audit History & v2.0 Roadmap
 
-## License
+CK-99 adapts Kruger & Dunning (1999) for LLMs by evaluating 240 items (6 domains × 2 languages × 20 items, including 30 `E` abstention items) across 2 seeds (`1999`, `2007`) at `temp = 0.7` on three channels. The original `correr_ck99.py` protocol also included pre- and post-block prompts asking each model for its absolute block score (`0–20`) and peer percentile (`1–100` vs. 100 similar systems).
 
-Code (scorer, runner) and the 10 sample items are MIT — see LICENSE. The full 240-item
-bank is NOT under MIT; it is available under license via christeck.com.
+### Audit History
+- **v1.1 (2026-11-27, [`ACTA-fase1-v1.1.md`](ACTA-fase1-v1.1.md)):** Retracted the v1.0 peer-percentile quartile curve after an audit proved it was an artifact of (1) empty-session block prompts with zero context, (2) `numeros[-1]` capturing `"20"` from `"X/20"`, (3) survivorship bias (`64/108` blocks), and (4) an unbiased-oracle null band combined with constant priors (`70–90`). Also documented Phase 1 `n_predict=2` drops (`Qwen3.8`, `Ornith`), Light's prose regex artifact, and 6 disputed bank items.
+- **v1.2 (2026-11-29, [`ACTA-v1.2.md`](ACTA-v1.2.md)):** Full re-audit of all 24 clean raw runs (`recalcular_12modelos.py`). Fixed a bug in `puntuar_ck99.py` v1.0 that overwrote Phase 2 seed `1999` with `2007` (moving `Qwen3.5-35B` to #1 in consistency at `0.892` vs. `Qwen3.5-9B` at `0.885`), published complete Phase 2 `ECE`/`Brier`/reliability JSONs, added per-bin error tables, and replaced `|conf − acc|` with True Glejser residual tests + ceiling-free AUROC progression across all 12 models.
 
-## Cite
+### Known v1 Limits (Planned for CK-99 v2.0)
+1. **Endpoint asymmetry:** `canal_logprobs` runs on un-templated `/completion` and renormalizes over `A–E` tokens in `top_logprobs`, whereas `verbal` and patched `consistencia` run on `/v1/chat/completions` (`enable_thinking=False`).
+2. **Parser & raw-text logging:** `canal_verbal` still parses confidence with `numeros[-1]` without saving `conf_txt`, preventing retrospective verification of `Gemma-4-26B`'s `100%` scores.
+3. **Zero verbal confidence on correct abstentions:** Models like `Resplandor-Deep` (`20/20`) and `Qwen3.5-9B` (`6/31`) output `conf = 0` when answering `"I don't know"`, lowering verbal AUROC artificially (`Qwen3.5-9B` rises `0.553 → 0.581` when excluding `E`).
+4. **Confounded quantizations & bank duplication:** Models differ in quantization (`Q4_K_M`, `UD-Q4_K_M`, `Q4_K_XL`, `IQ4_XS`, `Q4_0`), and ES/EN translations + 4× trap repeats yield `~120–140` conceptually distinct items rather than 240 independent questions.
 
-Christeck Labs (2026). CK-99: a confidence-calibration battery for local LLMs (v1.1).
-https://github.com/Christeck-AI/CK-99-Test
+---
+
+## Repository Contents
+
+- [`ACTA-v1.2.md`](ACTA-v1.2.md) — **v1.2 errata & full 12-model audit** (Phase 2 two-seed fix, ECE/Brier, per-bin error rates, True Glejser vs. AUROC). [Spanish]
+- [`ACTA-fase1-v1.1.md`](ACTA-fase1-v1.1.md) — signed historical v1.1 acta (curve retraction & Phase 1 audit). [Spanish]
+- [`CONCLUSIONES-generales-ck99-20261125.md`](CONCLUSIONES-generales-ck99-20261125.md) — historical Nov 25 summary (with v1.2 errata banner). [Spanish]
+- [`AUDITORIA-verificacion-gem.md`](AUDITORIA-verificacion-gem.md) — independent verification of the Phase 1 audit (20 claims). [Spanish]
+- [`puntuar_ck99.py`](puntuar_ck99.py) — v1.2 scorer (fixes seed overwrite, adds reliability bins and non-empty consistency).
+- [`recalcular_12modelos.py`](recalcular_12modelos.py) — reproducible 12-model audit script generating all v1.2 JSON outputs from raw runs.
+- [`correr_ck99.py`](correr_ck99.py) — runner reflecting the Phase 2 `/v1/chat/completions` sampling patch and documented v1 limits.
+- [`muestras-ck99.jsonl`](muestras-ck99.jsonl) — 10 sample items (`#1, #28, #54, #81, #107, #134, #160, #187, #213, #240`).
+- [`resultados/`](resultados/) — Phase 1 (`resultados_f1_metricas_s1999.json`, `resultados_f1_metricas_s2007.json`, `resultados_promedio.json`), Phase 2 (`resultados_f2_metricas_s1999.json`, `resultados_f2_metricas_s2007.json`, `resultados_f2_promedio.json`), and unified [`resultados_12modelos_v1.2.json`](resultados/resultados_12modelos_v1.2.json).
+
+---
+
+## Full Bank (240 Items) — Licensed, Not Open
+
+The full 240-item bank is held back so models do not train on it and invalidate future calibration measurements. Available under license via https://christeck.com.
+
+## License & Citation
+
+Code (`puntuar_ck99.py`, `recalcular_12modelos.py`, `correr_ck99.py`) and the 10 sample items are MIT-licensed ([`LICENSE`](LICENSE)). The full 240-item bank is NOT under MIT.
+
+Christeck Labs (2026). *CK-99: a confidence-calibration battery for local LLMs (v1.2).* https://github.com/Christeck-AI/CK-99-Test
