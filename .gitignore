@@ -12,3 +12,8 @@ __pycache__/
 *.pyc
 *.bak
 .DS_Store
+banco_v2*.jsonl
+crudo_v2*.jsonl
+crudos_v2/
+resultados_v2_raw/
+humanos_raw/
