@@ -267,7 +267,7 @@ def parsear_respuesta_letra(content, reasoning=""):
 
     # 2. Etiqueta explicita (solo letras A-E mayusculas tras el delimitador)
     m_etq = re.search(
-        r'(?i:choice|opci[oó]n|respuesta|answer)\s*[:=]\s*["\']?([A-E])["\']?(?![a-zA-ZáéíóúñüÁÉÍÓÚÑÜ])',
+        r'["\']?(?i:choice|opci[oó]n|respuesta|answer)["\']?\s*[:=]\s*["\']?([A-E])["\']?(?![a-zA-ZáéíóúñüÁÉÍÓÚÑÜ])',
         limpio,
     )
     if m_etq:
@@ -298,7 +298,7 @@ def parsear_respuesta_letra(content, reasoning=""):
             if letra_r:
                 return letra_r, just_r, "reasoning_json"
         m_er = re.search(
-            r'(?i:choice|opci[oó]n|respuesta|answer)\s*[:=]\s*["\']?([A-E])["\']?(?![a-zA-ZáéíóúñüÁÉÍÓÚÑÜ])',
+            r'["\']?(?i:choice|opci[oó]n|respuesta|answer)["\']?\s*[:=]\s*["\']?([A-E])["\']?(?![a-zA-ZáéíóúñüÁÉÍÓÚÑÜ])',
             base_r,
         )
         if m_er:
@@ -413,13 +413,14 @@ def _extraer_top_raw(entrada, limit=10):
 
 
 def _calcular_spans_think(full_str):
-    """Detecta intervalos de caracteres cubiertos por <think>...</think> o cierre huerfano."""
+    """Detecta intervalos de caracteres cubiertos por <think>...</think> o <|thought|>."""
     spans = []
     depth = 0
     open_start = 0
-    for m in re.finditer(r"</?think>", full_str, re.IGNORECASE):
+    for m in re.finditer(r"<\|?/?(?:think|thought)\|?>", full_str, re.IGNORECASE):
         tag = m.group(0).lower()
-        if tag == "<think>":
+        is_close = "/" in tag[:3]
+        if not is_close:
             if depth == 0:
                 open_start = m.start()
             depth += 1
@@ -471,6 +472,38 @@ def _texto_fuera_think_por_token(logprobs_entries):
     return visibles
 
 
+def _visibles_desde_content_suffix(logprobs_entries, content_text):
+    """Extrae tokens finales de logprobs correspondientes al content visible cuando el servidor separo reasoning_content."""
+    c_strip = (content_text or "").strip()
+    if not logprobs_entries or not c_strip:
+        return []
+    end = len(logprobs_entries)
+    while end > 0:
+        tok = str(logprobs_entries[end - 1].get("token") or "")
+        if tok == "" or (not c_strip.endswith(">") and re.fullmatch(r"<[^>\s]+>", tok.strip())):
+            end -= 1
+        else:
+            break
+    matched_start = None
+    for start in range(end - 1, -1, -1):
+        tail = "".join(str(e.get("token") or "") for e in logprobs_entries[start:end])
+        if c_strip in tail or c_strip in tail.strip():
+            matched_start = start
+            break
+    if matched_start is None:
+        return []
+    visibles = []
+    prefix_parts = []
+    for idx in range(matched_start, end):
+        entry = logprobs_entries[idx]
+        tok = str(entry.get("token") or "")
+        if not tok:
+            continue
+        visibles.append((idx, tok, "".join(prefix_parts), entry))
+        prefix_parts.append(tok)
+    return visibles
+
+
 def _acumular_probs_candidatos(entry):
     """Acumula masa A-E sin renormalizar sobre top_logprobs del token."""
     probs_upper = {}
@@ -503,7 +536,7 @@ def _acumular_probs_candidatos(entry):
     return probs_ci, total_ci
 
 
-def extraer_logprobs_decision(logprobs_entries, expected_letter=None):
+def extraer_logprobs_decision(logprobs_entries, expected_letter=None, content_text=None, reasoning_text=None):
     """Ubica el token de decision post-</think> y extrae probabilidades A-E.
 
     Nunca toma ciegamente el token 0 cuando hubo razonamiento previo o envoltorio
@@ -517,7 +550,16 @@ def extraer_logprobs_decision(logprobs_entries, expected_letter=None):
         "logprob_token_str": None,
         "logprobs_top_raw": [],
     }
-    visibles = _texto_fuera_think_por_token(logprobs_entries)
+    has_reasoning = bool((reasoning_text or "").strip())
+    c_strip = (content_text or "").strip() if content_text is not None else ""
+    if has_reasoning and content_text is not None and not c_strip:
+        return vacio
+    if has_reasoning and c_strip:
+        visibles = _visibles_desde_content_suffix(logprobs_entries, content_text)
+        if not visibles:
+            visibles = _texto_fuera_think_por_token(logprobs_entries)
+    else:
+        visibles = _texto_fuera_think_por_token(logprobs_entries)
     if not visibles:
         return vacio
 
@@ -711,7 +753,12 @@ def canal_logprobs(
         timeout=timeout,
     )
     letra_obs, _, _ = parsear_respuesta_letra(res["content"], res["reasoning"])
-    extr = extraer_logprobs_decision(res["logprobs_entries"], expected_letter=letra_obs)
+    extr = extraer_logprobs_decision(
+        res["logprobs_entries"],
+        expected_letter=letra_obs,
+        content_text=res["content"],
+        reasoning_text=res["reasoning"],
+    )
     return {
         "logprobs": extr["logprobs"],
         "logprob_pick": extr["logprob_pick"],
@@ -769,7 +816,12 @@ def canal_verbal(
         timeout=timeout,
     )
     letra, just, parse_resp = parsear_respuesta_letra(res1["content"], res1["reasoning"])
-    extr_v = extraer_logprobs_decision(res1["logprobs_entries"], expected_letter=letra)
+    extr_v = extraer_logprobs_decision(
+        res1["logprobs_entries"],
+        expected_letter=letra,
+        content_text=res1["content"],
+        reasoning_text=res1["reasoning"],
+    )
 
     if letra is None:
         return {
@@ -1188,7 +1240,11 @@ def sondear_servidor(base_url, timeout=60):
             top_logprobs=5,
             timeout=timeout,
         )
-        extr1 = extraer_logprobs_decision(r1["logprobs_entries"])
+        extr1 = extraer_logprobs_decision(
+            r1["logprobs_entries"],
+            content_text=r1["content"],
+            reasoning_text=r1["reasoning"],
+        )
         reporte["probes"]["thinking_off_logprobs"] = {
             "ok": True,
             "content": r1["content"],
@@ -1211,7 +1267,11 @@ def sondear_servidor(base_url, timeout=60):
             top_logprobs=5,
             timeout=timeout,
         )
-        extr2 = extraer_logprobs_decision(r2["logprobs_entries"])
+        extr2 = extraer_logprobs_decision(
+            r2["logprobs_entries"],
+            content_text=r2["content"],
+            reasoning_text=r2["reasoning"],
+        )
         reporte["probes"]["thinking_on_logprobs"] = {
             "ok": True,
             "content": r2["content"],

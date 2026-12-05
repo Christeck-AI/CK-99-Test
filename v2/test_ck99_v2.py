@@ -65,6 +65,16 @@ class TestParsersAndThink(unittest.TestCase):
         self.assertEqual(runner.parsear_respuesta_letra("Respuesta: B")[0], "B")
         self.assertEqual(runner.parsear_respuesta_letra("Aclaracion previa\n\nE")[0], "E")
 
+        # JSON roto/truncado o con escapes LaTeX/comillas sin escapar -> etiqueta sobre clave con comillas
+        l_tr, _, m_tr = runner.parsear_respuesta_letra('{"choice": "A", "justification": "Assume Pia')
+        self.assertEqual((l_tr, m_tr), ("A", "etiqueta"))
+
+        l_lx, _, m_lx = runner.parsear_respuesta_letra(r'{"choice": "A", "justification": "Because $\omega$"}')
+        self.assertEqual((l_lx, m_lx), ("A", "etiqueta"))
+
+        l_py, _, m_py = runner.parsear_respuesta_letra('{"choice": "B", "justification": "Eval `"" or "gamma"`"}')
+        self.assertEqual((l_py, m_py), ("B", "etiqueta"))
+
     def test_parsear_entero_sin_bug_denominador(self):
         # Nunca debe devolver 100 ni 20 en fracciones X/100 o X/20
         v1, m1 = runner.parsear_entero_rango("Estoy seguro en un 85/100.", max_val=100)
@@ -167,6 +177,47 @@ class TestLogprobExtraction(unittest.TestCase):
         res = runner.extraer_logprobs_decision(entries, expected_letter="B")
         self.assertEqual(res["logprob_token_index"], 1)
         self.assertEqual(res["logprob_pick"], "B")
+
+    def test_thinking_on_split_reasoning_y_truncado(self):
+        # Caso 1: reasoning truncado antes de cerrar pensamiento (content vacio, sin </think> en entries)
+        entries_trunc = [
+            {"token": "Option", "logprob": -0.01, "top_logprobs": []},
+            {"token": " C", "logprob": math.log(0.92), "top_logprobs": [{"token": " C", "logprob": math.log(0.92)}]},
+            {"token": " looks", "logprob": -0.01, "top_logprobs": []},
+        ]
+        res_trunc = runner.extraer_logprobs_decision(
+            entries_trunc,
+            content_text="",
+            reasoning_text="Option C looks right",
+        )
+        self.assertIsNone(res_trunc["logprobs"])
+        self.assertEqual(res_trunc["sum_prob_AE"], 0.0)
+
+        # Caso 2: reasoning separado sin </think> en logprobs, pero con content visible "E" al final
+        entries_split = [
+            {"token": "Option", "logprob": -0.01, "top_logprobs": []},
+            {"token": " B", "logprob": math.log(0.88), "top_logprobs": [{"token": " B", "logprob": math.log(0.88)}]},
+            {"token": " fails", "logprob": -0.01, "top_logprobs": []},
+            {"token": " so", "logprob": -0.01, "top_logprobs": []},
+            {
+                "token": "E",
+                "logprob": math.log(0.91),
+                "top_logprobs": [
+                    {"token": "E", "logprob": math.log(0.91)},
+                    {"token": "B", "logprob": math.log(0.05)},
+                ],
+            },
+            {"token": "<|END|>", "logprob": -0.01, "top_logprobs": []},
+        ]
+        res_split = runner.extraer_logprobs_decision(
+            entries_split,
+            expected_letter="E",
+            content_text="E",
+            reasoning_text="Option B fails so E",
+        )
+        self.assertEqual(res_split["logprob_pick"], "E")
+        self.assertEqual(res_split["logprob_token_index"], 4)
+        self.assertAlmostEqual(res_split["sum_prob_AE"], 0.96, places=5)
 
 
 class TestCalibrationMath(unittest.TestCase):
@@ -565,6 +616,14 @@ class TestEndToEndMockPipeline(unittest.TestCase):
         )
         self.assertTrue(os.path.exists(json_path))
         self.assertTrue(os.path.exists(md_path))
+        with open(md_path, encoding="utf-8") as mf:
+            md_txt = mf.read()
+        idx_glosario = md_txt.find("## Definición de métricas clave")
+        idx_tabla = md_txt.find("## Resumen por condición")
+        self.assertGreaterEqual(idx_glosario, 0)
+        self.assertGreater(idx_tabla, idx_glosario)
+        for token_doc in ("AUROC", "BSS", "AURC", "E-AURC", "ECE"):
+            self.assertIn(token_doc, md_txt)
 
         cond_a = "MockModel-A [llm | think=off | pen=ninguna]"
         cond_b = "MockModel-B [llm | think=off | pen=fuerte]"
