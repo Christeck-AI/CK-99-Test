@@ -22,9 +22,10 @@
 | Qwen3.5-2B-Artemis-Q4_K_M [llm | think=off | pen=ninguna] | 1 | 0.583 | 0.560 | 0.386 | 0.115 | 0.547 | 0.778 | 0.179 | 0.219 | 0.104 | 0.89/0.40 | 98.0 | 16.25 | 9.92 |
 | Qwen3.5-9B-Q4_K_M [llm | think=off | pen=ninguna] | 1 | 0.821 | 0.825 | 0.136 | 0.032 | 0.622 | 0.901 | 0.336 | 0.035 | 0.019 | 1.00/0.85 | 24.0 | 5.92 | 5.83 |
 | Qwen3.6-35B-A3B-IQ4_XS [llm | think=off | pen=ninguna] | 1 | 0.873 | 0.890 | 0.081 | 0.037 | 0.581 | 0.923 | 0.328 | 0.016 | 0.009 | 1.00/0.95 | 6.0 | 6.92 | 4.58 |
+| Qwen3.8-27B-Q4_K_M [llm | think=off | pen=ninguna] | 1 | 0.906 | 0.900 | 0.031 | 0.025 | 0.847 | 0.932 | 0.348 | 0.012 | 0.007 | 0.98/1.00 | 4.0 | 7.50 | 6.08 |
 
 ## Pruebas Dunning–Kruger (bloques)
 
-- True Glejser (verbal, n=132): `r = -0.3975`, `p = 0.0000`
-- Regresión cuadrática (`conf ~ acc + acc^2`): `b2 = 0.1984`, `p = 0.1101`
+- True Glejser (verbal, n=144): `r = -0.3976`, `p = 0.0000`
+- Regresión cuadrática (`conf ~ acc + acc^2`): `b2 = 0.2416`, `p = 0.0424`
 
